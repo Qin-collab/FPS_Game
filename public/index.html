@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Web FPS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="menu-screen">
+    <div class="menu-container">
+      <h1>WEB FPS</h1>
+      <p class="subtitle">多人在线第一人称射击 - 10分钟限时赛</p>
+      <div class="input-group">
+        <label for="player-name">昵称</label>
+        <input type="text" id="player-name" maxlength="16" placeholder="输入你的昵称">
+      </div>
+      <div class="input-group">
+        <label for="server-ip">服务器地址</label>
+        <input type="text" id="server-ip" placeholder="例如: localhost:3000 或 IP:端口">
+      </div>
+      <div class="input-group">
+        <label for="control-mode">操控方式</label>
+        <select id="control-mode">
+          <option value="pc">键鼠</option>
+          <option value="touch">触屏</option>
+        </select>
+      </div>
+      <div class="input-group" id="touch-sensitivity-group" style="display:none;">
+        <label for="touch-sensitivity">灵敏度</label>
+        <select id="touch-sensitivity">
+          <option value="low">低</option>
+          <option value="mid" selected>中</option>
+          <option value="high">高</option>
+        </select>
+      </div>
+      <button id="btn-join" onclick="joinGame()">开始游戏</button>
+      <div class="controls-info">
+        <div id="controls-pc">
+          <h3>PC操作说明</h3>
+          <div class="control-row"><span>WASD</span><span>移动</span></div>
+          <div class="control-row"><span>鼠标</span><span>视角</span></div>
+          <div class="control-row"><span>左键</span><span>射击</span></div>
+          <div class="control-row"><span>空格</span><span>跳跃</span></div>
+          <div class="control-row"><span>TAB</span><span>排行榜</span></div>
+          <div class="control-row"><span>B</span><span>切换射击模式</span></div>
+          <div class="control-row"><span>ESC</span><span>暂停</span></div>
+        </div>
+        <div id="controls-touch" style="display:none;">
+          <h3>触屏操作说明</h3>
+          <div class="control-row"><span>左摇杆</span><span>移动</span></div>
+          <div class="control-row"><span>右侧滑动</span><span>视角</span></div>
+          <div class="control-row"><span>射 击</span><span>开火</span></div>
+          <div class="control-row"><span>跳</span><span>跳跃</span></div>
+          <div class="control-row"><span>自动/单发</span><span>切换模式</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="game-container" style="display:none;">
+    <canvas id="game-canvas"></canvas>
+
+    <div id="hud">
+      <div id="crosshair">+</div>
+      <div id="timer-display">10:00</div>
+      <div id="health-bar">
+        <div id="health-fill"></div>
+        <span id="health-text">100</span>
+      </div>
+      <div id="kill-feed"></div>
+      <div id="hit-marker" style="display:none;">X</div>
+      <div id="damage-overlay" style="display:none;"></div>
+      <div id="respawn-msg" style="display:none;">你已阵亡，等待复活...</div>
+      <div id="fire-mode">全自动</div>
+      <canvas id="minimap" width="180" height="180"></canvas>
+
+      <div id="touch-controls" style="display:none;">
+        <div id="joystick-zone">
+          <div id="joystick-base">
+            <div id="joystick-thumb"></div>
+          </div>
+        </div>
+        <div id="touch-aim-zone"></div>
+        <div id="touch-buttons">
+          <button id="btn-jump" class="touch-btn">跳</button>
+          <button id="btn-fire" class="touch-btn touch-btn-fire">射</button>
+          <button id="btn-mode" class="touch-btn touch-btn-mode">自动</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="death-screen" style="display:none;">
+    <h2>你被击杀了!</h2>
+    <p id="killer-name"></p>
+    <p class="respawn-text">等待复活中...</p>
+  </div>
+
+  <div id="game-over-screen" style="display:none;">
+    <div class="game-over-container">
+      <h1>比赛结束</h1>
+      <p class="winner-label">冠军</p>
+      <p id="winner-name" class="winner-name"></p>
+      <div id="final-rankings"></div>
+      <p class="intermission-text">下一局即将开始...</p>
+    </div>
+  </div>
+
+  <div id="leaderboard" style="display:none;"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
